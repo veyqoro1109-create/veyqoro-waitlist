@@ -112,8 +112,8 @@ footer a{color:var(--muted)}
 </div>
 
 <script>
-// Paste your Formspree address here, e.g. "https://formspree.io/f/abcdwxyz". Empty = fallback to email.
-var ENDPOINT = "https://formspree.io/f/mrpqzpvy";
+// Sign-ups go to a Google Form, which saves them in a Google Sheet. Empty = fallback to email.
+var ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSdKaHNHZu9DhLSCKKzr9L8FuTZhvxqIZNIvGBvlX4TufSM6Bg/formResponse";
 var TO = "veyqoro1109@gmail.com";
 
 
@@ -170,8 +170,12 @@ f.addEventListener("submit", function(e){
     return show(T[lang].mail, true);
   }
   btn.disabled = true;
-  fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
-    .then(function(r){ if (!r.ok) throw 0; f.reset(); show(T[lang].ok, true); })
+  var fd = new URLSearchParams();
+  fd.append("entry.467557712", d.name);
+  fd.append("entry.1310037815", d.email);
+  fd.append("entry.1475659740", d.role);
+  fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: fd })
+    .then(function(){ f.reset(); show(T[lang].ok, true); })
     .catch(function(){ show(T[lang].err + TO + ".", false); })
     .then(function(){ btn.disabled = false; });
 });
